@@ -6,7 +6,7 @@ and the rules that keep it working.
 
 ## What this is
 
-Controller Explorer, a small Avalonia 11 desktop app (C#, .NET 9, CommunityToolkit.Mvvm) that lists connected game
+Controller Explorer, a small Avalonia 11 desktop app (C#, .NET 10, CommunityToolkit.Mvvm) that lists connected game
 controllers and shows their raw input report bytes live, highlighting the ones that change. It reads HID devices
 on every platform through HidSharp, and on Windows also reads Xbox-style controllers through XInput
 (Vortice.XInput).
@@ -14,7 +14,7 @@ on every platform through HidSharp, and on Windows also reads Xbox-style control
 ## Commands
 
 ```bash
-dotnet build ControllerExplorer.sln            # single project, net9.0; there is no global.json
+dotnet build ControllerExplorer.sln            # single project, net10.0; there is no global.json
 dotnet run                                     # run it from the repo root
 dotnet publish ControllerExplorer.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true
 ```

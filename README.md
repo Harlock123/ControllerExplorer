@@ -1,6 +1,6 @@
 # Controller Explorer
 
-A cross-platform .NET 9 application built with Avalonia UI for reading and displaying real-time data from USB and Bluetooth game controllers. This tool assists in creating games that read from these controllers by providing visibility into the raw input data.
+A cross-platform .NET 10 application built with Avalonia UI for reading and displaying real-time data from USB and Bluetooth game controllers. This tool assists in creating games that read from these controllers by providing visibility into the raw input data.
 
 ## Features
 
@@ -99,7 +99,7 @@ Use the binary visualization to observe which bits change when pressing buttons,
 
 ## Requirements
 
-- [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 - A USB or Bluetooth game controller
 - On Linux, a udev rule granting access to the controller — see
   [Platform Notes > Linux](#linux)
@@ -271,7 +271,7 @@ tables above.
 
 ## Technology Stack
 
-- **.NET 9** - Target framework
+- **.NET 10** - Target framework
 - **Avalonia UI 11.x** - Cross-platform UI framework
 - **HidSharp** - Cross-platform HID device library
 - **Vortice.XInput** - XInput wrapper for Windows
