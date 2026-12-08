@@ -62,8 +62,17 @@ public class HidControllerService : IControllerService
         catch
         {
             // If we can't read the descriptor, include it anyway if it looks like a controller
-            // based on having a reasonable input report length
-            return device.GetMaxInputReportLength() > 1 && device.GetMaxInputReportLength() <= 64;
+            // based on having a reasonable input report length. That can throw too (on Linux, a
+            // hidraw node we may not open), and one such device must not empty the whole list.
+            try
+            {
+                var length = device.GetMaxInputReportLength();
+                return length > 1 && length <= 64;
+            }
+            catch
+            {
+                return false;
+            }
         }
     }
 
