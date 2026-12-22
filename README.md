@@ -14,20 +14,25 @@ A cross-platform .NET 10 application built with Avalonia UI for reading and disp
 
 ## Download
 
-**[Get the latest release](../../releases/latest)**: the archive for your platform, then extract it and
-run `ControllerExplorer`. Each build is one self-contained file, so there is no .NET to install first.
+**[Get the latest release](../../releases/latest)** (or the newest build of `main`, the
+[`latest` pre-release](../../releases/tag/latest)). Each download is one self-contained program, so there is no
+.NET to install first.
 
-| Platform | Archive |
-| --- | --- |
-| Windows | `win-x64`, `win-x86` or `win-arm64` (.zip): Xbox-style pads are read through XInput |
-| macOS | `osx-arm64` for Apple Silicon, `osx-x64` for Intel (.tar.gz) |
-| Linux | `linux-x64` or `linux-arm64` (.tar.gz) |
+- **Windows** (`win-x64`, `win-x86` or `win-arm64`, .zip): unzip and run `ControllerExplorer.exe`. Xbox-style
+  pads are read through XInput.
+- **macOS** (`osx-arm64` for Apple silicon, `osx-x64` for Intel, .tar.gz): untar and open
+  `ControllerExplorer.app` (drag it to Applications if you like). It isn't signed with an Apple developer ID, so
+  the first time macOS won't open it: choose **Done**, then open **System Settings › Privacy & Security**, scroll
+  down to the note about Controller Explorer and click **Open Anyway** (and again, with your password). If macOS
+  says instead that the app "is damaged and can't be opened", it isn't: in Terminal, in the folder it's in, run
+  `xattr -dr com.apple.quarantine ControllerExplorer.app` once, then open it. To read controllers it also needs
+  adding under **Privacy & Security › Input Monitoring**.
+- **Linux** (`linux-x64` or `linux-arm64`, .tar.gz): untar and run `./ControllerExplorer`. To put it in the app
+  launcher with its icon, run `./ControllerExplorer install-desktop` once (`uninstall-desktop` takes it out; run
+  it again if you move the program). See [Platform Notes > Linux](#linux) for the udev rule that lets it open a
+  controller.
 
-The macOS builds are not signed, so clear the quarantine once before the first launch:
-`xattr -d com.apple.quarantine ControllerExplorer` (or allow it under System Settings → Privacy &
-Security), and add it under Privacy & Security → Input Monitoring so it can read controllers. On
-Linux, `chmod +x ControllerExplorer` if your extractor dropped the executable bit, and see
-[Platform Notes > Linux](#linux) for the udev rule that lets it open a controller.
+`ControllerExplorer --version` prints the version.
 
 ## Keyboard Shortcuts
 
@@ -116,7 +121,13 @@ dotnet build
 
 # Run
 dotnet run
+
+# Test
+dotnet test
 ```
+
+The icon is drawn in `Assets/AppIcon.svg` (and `Assets/AppIcon-small.svg` for 16 to 24 px);
+`Assets/make-icons.sh` renders `AppIcon.ico`, `AppIcon.png` and `AppIcon.icns` from them.
 
 ## Usage
 
@@ -137,7 +148,7 @@ dotnet run
 
 ### macOS
 
-You may need to grant accessibility permissions for the application to read HID devices. Go to **System Preferences > Security & Privacy > Privacy > Input Monitoring** and add the application.
+You may need to grant accessibility permissions for the application to read HID devices. Go to **System Settings › Privacy & Security › Input Monitoring** and add the application.
 
 Note: Xbox controllers on macOS are read via HID (not XInput) and will have a different byte layout than on Windows.
 

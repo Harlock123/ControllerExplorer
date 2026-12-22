@@ -7,6 +7,10 @@
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- The one place the version is set: the version option, the macOS bundle and the release builds all read it. -->
+    <Version>1.2.0</Version>
+    <!-- The .exe's icon on Windows (Explorer, shortcuts, the taskbar). Assets/make-icons.sh makes it from AppIcon.svg. -->
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
   </PropertyGroup>
 
   <!-- XInput is Windows-only. Built for a platform (dotnet publish -r win-x64), that platform decides;
@@ -22,7 +26,13 @@
 
   <ItemGroup>
     <Folder Include="Models\" />
-    <AvaloniaResource Include="Assets\**" />
+    <AvaloniaResource Include="Assets\**" Exclude="Assets\*.svg;Assets\*.sh;Assets\*.icns;Assets\AppIcon.png" />
+    <!-- install-desktop writes it out as the Linux launcher's icon. -->
+    <EmbeddedResource Include="Assets\AppIcon.png" LogicalName="AppIcon.png" />
+    <!-- The tests live in their own project beneath this one. -->
+    <Compile Remove="tests\**;publish\**" />
+    <None Remove="tests\**;publish\**" />
+    <AvaloniaResource Remove="tests\**" />
   </ItemGroup>
 
   <ItemGroup>
